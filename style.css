@@ -1,0 +1,541 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #10131a;
+    --card: #191e29;
+    --card-light: #222938;
+    --border: #303747;
+    --text: #f4f5f7;
+    --muted: #9299a8;
+    --primary: #8b5cf6;
+    --primary-dark: #6d3fd1;
+    --green: #22c55e;
+    --yellow: #facc15;
+    --red: #ef4444;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    min-height: 80px;
+    padding: 15px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: #141821;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 30px;
+}
+
+.logo h1 {
+    font-size: 24px;
+}
+
+.player-stats {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.level {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.level span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.level strong {
+    background: var(--primary);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.xp-container {
+    width: 180px;
+}
+
+.xp-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.xp-bar {
+    height: 8px;
+    background: #303541;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#xpBar {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.container {
+    width: min(1100px, 90%);
+    margin: 0 auto;
+    padding: 45px 0;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(139, 92, 246, 0.25),
+            rgba(25, 30, 41, 0.95)
+        );
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.1;
+    margin-bottom: 15px;
+}
+
+.hero h2 span {
+    color: var(--primary);
+}
+
+.hero p:last-child {
+    color: var(--muted);
+    max-width: 550px;
+    line-height: 1.6;
+}
+
+.level-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 8px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: var(--card);
+    box-shadow: 0 0 30px rgba(139, 92, 246, 0.2);
+}
+
+.level-circle span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.level-circle strong {
+    font-size: 42px;
+}
+
+/* =========================
+   CONTROLS
+========================= */
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.controls h2 {
+    font-size: 26px;
+}
+
+.controls p {
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.secondary-btn {
+    background: var(--card-light);
+    color: var(--text);
+    padding: 12px 20px;
+    border-radius: 9px;
+}
+
+.delete-btn {
+    color: var(--red);
+    background: transparent;
+}
+
+.edit-btn {
+    color: var(--muted);
+    background: transparent;
+}
+
+/* =========================
+   FILTERS
+========================= */
+
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* =========================
+   HABITS
+========================= */
+
+.habit-list {
+    display: grid;
+    gap: 14px;
+}
+
+.habit-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    transition: 0.2s;
+}
+
+.habit-card:hover {
+    border-color: #444c5e;
+    transform: translateY(-1px);
+}
+
+.habit-check {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 2px solid #596273;
+    background: transparent;
+    color: white;
+    font-size: 18px;
+}
+
+.habit-card.completed .habit-check {
+    background: var(--green);
+    border-color: var(--green);
+}
+
+.habit-info {
+    flex: 1;
+}
+
+.habit-info h3 {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.habit-card.completed h3 {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.habit-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.category {
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    background: rgba(139, 92, 246, 0.15);
+    color: #b99aff;
+}
+
+.xp-reward {
+    color: var(--yellow);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.streak {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--yellow);
+    font-size: 13px;
+}
+
+.habit-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty-state {
+    text-align: center;
+    padding: 70px 20px;
+    border: 1px dashed var(--border);
+    border-radius: 15px;
+}
+
+.empty-icon {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.empty-state h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.empty-state.hidden {
+    display: none;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    width: min(500px, 100%);
+    padding: 25px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.close-btn {
+    background: transparent;
+    color: var(--muted);
+    font-size: 28px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid var(--primary);
+    border-color: transparent;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 700px) {
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .player-stats {
+        width: 100%;
+    }
+
+    .xp-container {
+        flex: 1;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero-level {
+        display: none;
+    }
+
+    .controls {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .habit-card {
+        align-items: flex-start;
+    }
+
+    .habit-actions {
+        flex-direction: column;
+    }
+
+    .habit-check {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .container {
+        width: 94%;
+        padding: 25px 0;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .controls .primary-btn {
+        width: 100%;
+    }
+
+    .habit-card {
+        flex-wrap: wrap;
+    }
+
+    .habit-info {
+        min-width: calc(100% - 60px);
+    }
+
+    .habit-actions {
+        margin-left: 55px;
+        flex-direction: row;
+    }
+}
